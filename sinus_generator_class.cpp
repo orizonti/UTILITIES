@@ -18,8 +18,6 @@ SinusGeneratorClass::SinusGeneratorClass(QObject* Obj) : QObject(Obj)
 
 	 QObject::connect(this, SIGNAL(signalStartGenerate()), TimerGenerateSinus, SLOT(start()));
 	 QObject::connect(this, SIGNAL(signalStopGenerate()) , TimerGenerateSinus, SLOT(stop() ));
-
-         ScaleOutput = TransformCoordClass(1,0);
 }
 
 void SinusGeneratorClass::moveToAnotherThread()

@@ -1,9 +1,8 @@
 #pragma once
-#include "interface_pass_coord.h"
-#include "transform_coord_class.h"
 #include <QTime>
 #include <chrono>
 #include <QChronoTimer>
+#include <thread_operation_nodes.h>
 
 class SinusGeneratorClass : public QObject, public PassCoordClass<float>
 {
@@ -33,15 +32,15 @@ public:
 	QPair<float,float>      Freq = QPair<float,float>(0.2, 0.2);
 	QPair<float,float>      Step = QPair<float,float>(TimerPeriod*Freq.first*2*M_PI/1000.0, TimerPeriod*Freq.second*2*M_PI/1000.0);
 	QPair<int  ,int  >    Period = QPair<int  ,int  >(2*M_PI/Step.first, 2*M_PI/Step.second);
-    QPair<float,float>     Noize = QPair<float,float>(0,0);
+  QPair<float,float>     Noize = QPair<float,float>(0,0);
 	QPair<int  ,int  > CounterStep = QPair<int,int>(0,0);
 
 	float AmplitudeNoize = 3;
 	bool FlagEnableOutput1 = true;
 	bool FlagEnableOutput2 = true;
-    bool FlagEnableNoize  = false;
+  bool FlagEnableNoize  = false;
 
-	TransformCoordClass ScaleOutput;
+	NodeCoordGain<float> ScaleOutput;
 
 	                     void setInput(const QPair<float,float>& Coord);
 	const QPair<float,float>& getOutput() override { return CurrentOutput;};
